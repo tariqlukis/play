@@ -48,3 +48,4 @@ kbd{display:inline-block;border:1px solid #647065;border-radius:5px;padding:3px 
 .games .motion{width:36px;height:36px;bottom:9px;right:9px}
 section+section{border-top:1px solid var(--line);padding-top:44px}
 @media(max-width:760px){.games{grid-template-columns:1fr}.games video{aspect-ratio:auto}.games h2{font-size:clamp(32px,9vw,52px)}.games p{font-size:16px}}
+.games{margin-bottom:clamp(32px,5vw,64px)}
