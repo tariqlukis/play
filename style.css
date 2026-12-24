@@ -54,3 +54,5 @@ section+section{border-top:1px solid var(--line);padding-top:44px}
  .command .info{padding-left:0}
  .command h2{font-size:clamp(32px,4.1vw,54px)}
 }
+
+.games{margin-bottom:clamp(32px,5vw,64px)}
