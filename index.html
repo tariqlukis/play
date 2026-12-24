@@ -7,12 +7,16 @@
 <meta name="description" content="Play Command Core, Walk Em Down and Air Raid, three browser games by Tariq Lukis built with Unity and C#.">
 <meta property="og:image" content="https://tariqlukis.github.io/command-core/cover.jpg">
 <link rel="canonical" href="https://tariqlukis.github.io/play/">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="icon" href="tl.svg"></head>
 <body>
 <header><a href="./" class="brand"><b>TL</b> Tariq Lukis</a><a href="https://github.com/tariqlukis">GitHub ↗</a></header>
 <main>
-<div class="intro"><h1>Game development</h1><span>Unity &nbsp; / &nbsp; C#</span></div>
+<div class="intro">
+<h1 aria-label="GAMES"><span class="typed"><span>G</span><span>A</span><span>M</span><span>E</span><span>S</span></span></h1>
+<div class="rain" aria-hidden="true"></div>
+<span class="stack">Unity &nbsp; / &nbsp; C#</span>
+<button class="fx" type="button" aria-label="Pause header animation" title="Pause header animation">Ⅱ</button></div>
 <div class="games">
 <article data-release="3">
 <div class="feature">
@@ -54,6 +58,25 @@
 </main>
 <footer>Tariq Lukis <a href="https://github.com/tariqlukis/play">Portfolio repository ↗</a></footer>
 <script>
+// Decorative terminal streams stay inside the masthead.
+const rain=document.querySelector('.rain');
+const symbols='01{}01[]01<>01/;=+';
+for(let i=0;i<40;i++){
+ const line=document.createElement('i');
+ line.textContent=Array.from({length:7},()=>symbols[Math.floor(Math.random()*symbols.length)]).join('');
+ line.style.setProperty('--speed',(2.8+Math.random()*2)+'s');
+ line.style.animationDelay=(-Math.random()*4)+'s';
+ line.style.opacity=0.66+Math.random()*0.34;
+ line.dataset.symbol=symbols[Math.floor(Math.random()*symbols.length)];
+ rain.append(line);
+}
+const fx=document.querySelector('.fx');
+fx.onclick=()=>{
+ const stopped=fx.parentElement.classList.toggle('still');
+ fx.title=stopped?'Play header animation':'Pause header animation';
+ fx.setAttribute('aria-label',fx.title);
+ fx.textContent=stopped?'▶':'Ⅱ';
+};
 const games=document.querySelector('.games');
 const cards=[...games.children].sort((a,b)=>Number(b.dataset.release)-Number(a.dataset.release));
 cards.forEach((card,index)=>{
