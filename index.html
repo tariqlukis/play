@@ -4,56 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tariq Lukis · Game Developer</title>
-<meta name="description" content="Play Air Raid, Walk Em Down and Command Core, three browser games by Tariq Lukis built with Unity and C#.">
-<meta property="og:image" content="https://tariqlukis.github.io/air-raid/play/cover.jpg">
+<meta name="description" content="Play Command Core, Walk Em Down and Air Raid, three browser games by Tariq Lukis built with Unity and C#.">
+<meta property="og:image" content="https://tariqlukis.github.io/command-core/cover.jpg">
 <link rel="canonical" href="https://tariqlukis.github.io/play/">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="icon" href="tl.svg"></head>
 <body>
 <header><a href="./" class="brand"><b>TL</b> Tariq Lukis</a><a href="https://github.com/tariqlukis">GitHub ↗</a></header>
 <main>
 <div class="intro"><h1>Game development</h1><span>Unity &nbsp; / &nbsp; C#</span></div>
 <div class="games">
-<article>
-<div class="feature">
-<video loop muted playsinline preload="metadata" poster="/air-raid/play/cover.jpg" src="/air-raid/play/play.mp4" aria-label="Air Raid gameplay preview"></video>
-<button class="motion" aria-label="Play Air Raid preview">▶</button>
-</div>
-<div class="info">
-<div><small>01 &nbsp; / &nbsp; Arcade football</small>
-<h2>Air Raid</h2>
-<p>Step into the pocket, read the defense and lead a moving receiver. Three interceptions end the run.</p></div>
-<a class="play" href="/air-raid/play/">Play Air Raid <span>↗</span></a>
-</div>
-</article>
-<article>
-<div class="feature">
-<video loop muted playsinline preload="metadata" poster="/walk-em-down/cover.jpg" src="/walk-em-down/preview.mp4" aria-label="Walk Em Down gameplay preview"></video>
-<button class="motion" aria-label="Play Walk Em Down preview">▶</button>
-</div>
-<div class="info">
-<div><small>02 &nbsp; / &nbsp; 3D brawler</small>
-<h2>Walk Em Down</h2>
-<p>Play as a zombie in a street fight against robots. Break through to the industrial yard and survive three waves.</p></div>
-<a class="play" href="/walk-em-down/">Play Walk Em Down <span>↗</span></a>
-</div>
-</article>
-<article class="command">
+<article data-release="3">
 <div class="feature">
 <video loop muted playsinline preload="metadata" poster="/command-core/cover.jpg" src="/command-core/preview.mp4" aria-label="Command Core gameplay preview"></video>
 <button class="motion" aria-label="Play Command Core preview">▶</button>
 </div>
 <div class="info">
-<div><small>03 &nbsp; / &nbsp; Programming puzzle</small>
+<div><small>Programming puzzle</small>
 <h2>Command Core</h2>
 <p>Program a robot to cross a server room. Build a route, run the code and fix mistakes across ten puzzles. Play with a mouse or turn your phone sideways.</p></div>
 <a class="play" href="/command-core/">Play Command Core <span>↗</span></a>
+</div>
+</article>
+<article data-release="2">
+<div class="feature">
+<video loop muted playsinline preload="metadata" poster="/walk-em-down/cover.jpg" src="/walk-em-down/preview.mp4" aria-label="Walk Em Down gameplay preview"></video>
+<button class="motion" aria-label="Play Walk Em Down preview">▶</button>
+</div>
+<div class="info">
+<div><small>3D brawler</small>
+<h2>Walk Em Down</h2>
+<p>Play as a zombie in a street fight against robots. Break through to the industrial yard and survive three waves.</p></div>
+<a class="play" href="/walk-em-down/">Play Walk Em Down <span>↗</span></a>
+</div>
+</article>
+<article data-release="1">
+<div class="feature">
+<video loop muted playsinline preload="metadata" poster="/air-raid/play/cover.jpg" src="/air-raid/play/play.mp4" aria-label="Air Raid gameplay preview"></video>
+<button class="motion" aria-label="Play Air Raid preview">▶</button>
+</div>
+<div class="info">
+<div><small>Arcade football</small>
+<h2>Air Raid</h2>
+<p>Step into the pocket, read the defense and lead a moving receiver. Three interceptions end the run.</p></div>
+<a class="play" href="/air-raid/play/">Play Air Raid <span>↗</span></a>
 </div>
 </article>
 </div>
 </main>
 <footer>Tariq Lukis <a href="https://github.com/tariqlukis/play">Portfolio repository ↗</a></footer>
 <script>
+const games=document.querySelector('.games');
+const cards=[...games.children].sort((a,b)=>Number(b.dataset.release)-Number(a.dataset.release));
+cards.forEach((card,index)=>{
+ if(games.children[index]!==card) games.insertBefore(card,games.children[index]);
+});
+
 document.querySelectorAll('.feature').forEach(box=>{
  const v=box.querySelector('video'), b=box.querySelector('button');
  function update(){
