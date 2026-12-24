@@ -48,3 +48,9 @@ kbd{display:inline-block;border:1px solid #647065;border-radius:5px;padding:3px 
 .games .motion{width:36px;height:36px;bottom:9px;right:9px}
 section+section{border-top:1px solid var(--line);padding-top:44px}
 @media(max-width:760px){.games{grid-template-columns:1fr}.games video{aspect-ratio:auto}.games h2{font-size:clamp(32px,9vw,52px)}.games p{font-size:16px}}
+@media(min-width:761px){
+ .games .command{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ .command .feature{align-self:center}
+ .command .info{padding-left:0}
+ .command h2{font-size:clamp(32px,4.1vw,54px)}
+}
