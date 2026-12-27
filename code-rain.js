@@ -2,7 +2,6 @@
   const style = document.createElement('style');
   style.textContent = `
     body { isolation:isolate; background-color:#000; }
-    .games article { background:rgba(8,11,8,.72); }
     .code-rain {
       position:fixed; inset:0; z-index:-1; overflow:hidden;
       pointer-events:none; user-select:none; contain:strict;
