@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tariq Lukis · Games &amp; FREEMIX</title>
-<meta name="description" content="Play Tariq Lukis’s browser games and explore FREEMIX, a FREE workspace for making music and art.">
+<meta name="description" content="Play Tariq Lukis’s browser games and explore FREEMIX at getfreemix.app, a FREE browser studio for recording, beatmaking, DJ sets and visual art.">
 <meta property="og:image" content="https://tariqlukis.github.io/command-core/cover.jpg">
 <link rel="canonical" href="https://tariqlukis.github.io/play/">
 <link rel="stylesheet" href="style.css?v=6">
@@ -68,7 +68,7 @@ body.studio{--accent:#f8c165;--green:var(--accent);background:radial-gradient(el
 #mix section:not(.mission) p{font-size:clamp(17px,1.42vw,19px);line-height:1.7;color:#ceced1}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:780px){
-header{grid-template-columns:1fr auto;padding:16px 0}nav{grid-column:1/-1;grid-row:2;width:100%;margin:4px 0 0}nav a{text-align:center}
+header{grid-template-columns:1fr auto;padding:16px 0}nav{grid-column:1/-1;grid-row:2;box-sizing:border-box;min-width:0;width:auto;margin:4px 0 0}nav a{text-align:center}
 #mix .hero,#mix section,#mix .mission{grid-template-columns:1fr;gap:22px}
 #mix .hero{gap:34px}#mix section{padding:32px 0}
 #mix .mission h3{max-width:none}#mix h1{font-size:clamp(60px,17vw,92px)}
@@ -86,6 +86,10 @@ header{grid-template-columns:1fr auto;padding:16px 0}nav{grid-column:1/-1;grid-r
 #mix .picker button{padding:10px 3px}
 @media(max-width:780px){#mix{--size:clamp(32px,15.134vw,88.55px)}}
 @media(max-width:540px),(min-width:781px) and (max-width:930px){#mix .picker{grid-template-columns:repeat(3,1fr)}}
+#mix .fm-address{font:600 14px/1.4 "DM Sans",sans-serif;color:#c6c4c0;letter-spacing:.02em;margin-top:10px;padding-left:4px}
+#mix .fm-links{display:flex;gap:8px 22px;flex-wrap:wrap;margin:14px 0 0}
+#mix .fm-links a{font-size:16px;color:var(--accent);padding:6px 0;overflow-wrap:anywhere}
+#mix section p a{color:var(--accent);overflow-wrap:anywhere}
 </style>
 
 
@@ -142,19 +146,25 @@ header{grid-template-columns:1fr auto;padding:16px 0}nav{grid-column:1/-1;grid-r
 <div>
 <h1>FREE<span>MIX</span></h1>
 <h2>ALL PLAY. NO PAY.</h2>
-<p>A playground for creative minds. Record a song, make a beat, mix a DJ set or draw your cover art right in your browser.</p>
-<a class="open" href="https://tariqlukis.github.io/freemix-studio/" target="_blank" rel="noopener">Launch FREEMIX <span aria-hidden="true">↗</span></a></div>
+<p>Build a beat, record your vocals and design the cover in one FREE browser studio. Start on your phone or computer without an account.</p>
+<a class="open" href="https://getfreemix.app/" target="_blank" rel="noopener">Launch FREEMIX <span aria-hidden="true">↗</span></a><div class="fm-address">getfreemix.app</div></div>
 <figure class="gallery"><img hidden src="gallery/home.jpg" loading="lazy" alt="FREEMIX home page"><img src="gallery/studio.jpg" loading="lazy" alt="FREEMIX Studio timeline with drum and electric piano waveforms"><img hidden src="gallery/lab.jpg" loading="lazy" alt="FREEMIX beat sequencer"><img hidden src="gallery/decks.jpg" loading="lazy" alt="FREEMIX DJ decks and mix controls"><img hidden src="gallery/player.jpg" loading="lazy" alt="FREEMIX music player and library"><img hidden src="gallery/art-lab.jpg" loading="lazy" alt="FREEMIX drawing and photo tools"><div class="picker" role="group" aria-label="Preview FREEMIX workspaces"><button type="button" aria-pressed="false">Home</button><button type="button" aria-pressed="true">Studio</button><button type="button" aria-pressed="false">Lab</button><button type="button" aria-pressed="false">Decks</button><button type="button" aria-pressed="false">Player</button><button type="button" aria-pressed="false">Art Lab</button></div></figure>
 </div>
 <section class="mission" aria-labelledby="mission-title"><h3 id="mission-title"><span class="wave" aria-hidden="true"><i style="height:4px"></i><i style="height:23px"></i><i style="height:30px"></i><i style="height:22px"></i><i style="height:7px"></i><i style="height:12px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:5px"></i><i style="height:8px"></i><i style="height:18px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:12px"></i><i style="height:29px"></i><i style="height:32px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:23px"></i><i style="height:23px"></i><i style="height:13px"></i><i style="height:4px"></i><i style="height:6px"></i><i style="height:7px"></i><i style="height:11px"></i><i style="height:5px"></i><i style="height:16px"></i><i style="height:27px"></i><i style="height:26px"></i></span>FREEMIX MISSION STATEMENT</h3><p><strong>FREEMIX exists to give everyone a FREE place to experience art and make their own.</strong> Our mission is to put professional creative tools within reach of anyone with an idea, from the first time they press record to the day they finish a project they’re proud of.</p></section><section><h3>Why I Started</h3><div><p>I started FREEMIX because I needed a place to record my music. I’d been recording my songs on BandLab, and when I heard <a href="https://help.bandlab.com/hc/en-us/articles/63415042774553-An-update-to-BandLab-s-Free-Plan" target="_blank" rel="noopener">Studio was leaving the FREE plan</a>, I decided to build a studio of my own.</p>
 <p>I built in premium recording and mixing tools and made them FREE. Then I got curious about other parts of music production. I wanted to make my own beats, experiment with sounds and learn how to mix a DJ set. As I explored, I kept building tools for the things I wanted to try.</p>
 <p>FREEMIX started as a place to record my own songs. Now it’s a place to explore what else I can create, and I’m happy to share it with you.</p></div></section>
 <section><h3>What FREE Means</h3><div><p>I want the tools to stay FREE as you get better. You should be able to record your first take and come back years later to fine-tune a mix without hitting a paywall. That means FREE basic and advanced tools, no watermarks and no account required to create on your device. Your local projects stay private on your device.</p></div></section>
-<section><h3>What Works Today</h3><div><p>You can start with a drum pattern in LAB, bring it into STUDIO and record vocals over it. Line up your takes, adjust the volume as the song plays and export the mix as a WAV. Your editable project stays in your browser, and you can download a backup.</p>
-<p>Take that track into DECKS to cue it up, match the beat and record a DJ set. Listen in PLAYER with visuals that react to the music. When you’re ready for cover art, open ART LAB to sketch, edit a photo or combine the two in layers.</p></div></section>
-<section><h3>Where I’m Headed</h3><div><p>I’m building toward a place where one idea can take several forms. I want you to be able to turn a drawing into an animated cover, cut a lyric video to your own track or record a podcast and edit it through the transcript.</p>
-<p>I’m working on more control over the canvas, visuals that respond to different parts of a song and a way for two DJs to play together with separate controllers on one computer.</p>
-<p>Longer term, I want to bring illustration, comics, 3D modeling and animation into FREEMIX. Whether you’re making your first beat or directing a short film, my goal is to keep the advanced tools FREE, too.</p></div></section>
+<section><h3>What Works Today</h3><div><p>Start a drum pattern in LAB, bring it into STUDIO and record a vocal over it. Already working on a song? Import your stems, line up the takes, automate the volume and export a WAV.</p>
+<p>Use DECKS to practice transitions and record a DJ set. Bring your own tracks into PLAYER to hear them with music-reactive visuals. In ART LAB, combine photos, drawings and layers to make your cover art.</p></div></section>
+<section><h3>Keep Your Projects</h3><div><p>FREEMIX now lives at <a href="https://getfreemix.app/">getfreemix.app</a>. Your browser saves projects on the device and site where you created them. You can reopen the app offline after your first visit.</p>
+<p>If you started on GitHub Pages, open the original site in the same browser and back up each project. On the new site, choose <strong>My Projects → Restore backup</strong> and select your .freemix file. A WAV saves the mix. The backup keeps your tracks editable.</p>
+<div class="fm-links"><a href="https://getfreemix.app/guide">Studio Backup Guide</a><a href="https://tariqlukis.github.io/freemix-studio/#projects">Open Older Projects ↗</a></div></div></section>
+<section><h3>How I’ll Keep It FREE</h3><div><p>FREEMIX runs without ads today. I’m exploring sponsorships and advertising to help cover hosting and security. I want to start with a single clearly labeled banner on a public guide, away from recording, mixing and drawing controls.</p>
+<p>For sponsorship inquiries, email <a href="mailto:freemusicfreegame@gmail.com">freemusicfreegame@gmail.com</a>.</p>
+<div class="fm-links"><a href="https://getfreemix.app/?mission=ads">Ad Policy</a><a href="https://getfreemix.app/privacy">Privacy Notice</a><a href="https://getfreemix.app/terms">Terms of Use</a></div></div></section>
+<section><h3>Where I’m Headed</h3><div><p>I want to take a song from the first voice recording to a finished release in FREEMIX. That means more control over the canvas, visuals that respond to individual parts of a mix and tools for turning artwork into an animated cover or lyric video.</p>
+<p>I’d also like two DJs to be able to play together with separate controllers on one computer. Longer term, I want to open up more ways to tell stories through podcasts, comics, 3D modeling and animation.</p>
+<div class="fm-links"><a href="https://getfreemix.app/?mission">Read Our Mission</a></div></div></section>
 </main>
 <footer>Tariq Lukis <a href="https://github.com/tariqlukis/play">Portfolio Repository ↗</a></footer>
 <script>
