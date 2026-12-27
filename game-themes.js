@@ -87,8 +87,76 @@ body.code-paused #sky *,body.code-paused .route,body:has(:fullscreen) #sky *,bod
 @media(max-width:400px){header{gap:8px;font-size:13px}header .brand{gap:6px;font-size:16px}}
 @media(pointer:fine) and (max-height:850px){body[data-game="0"] .bar:first-child{margin:8px 0}body[data-game="0"] h1{font-size:clamp(26px,4vw,36px);margin:0}}
 @media(pointer:coarse) and (orientation:landscape){body[data-game="0"] #sky{display:none}}
+
+[data-game="0"] #sky{opacity:.68}
+#exit-full{display:none;position:absolute;z-index:20;right:12px;top:4px;padding:6px 12px;font:700 14px/20px Arial;border-radius:6px;background:#101317;color:var(--a);border:1px solid currentColor}
+#exit-full:hover,#exit-full:focus-visible{background:var(--a);color:#080b0e}
+#stage:fullscreen,body.expanded #stage:not(:fullscreen){
+ position:fixed;inset:0;z-index:50;display:grid;place-items:center;width:100%!important;height:100dvh;
+ margin:0!important;aspect-ratio:auto;background:black;border:0!important;box-shadow:none!important;
+ padding:42px 0 0;--ratio:1.77777778
+}
+body[data-game="2"] #stage{--ratio:2.13333333}
+#stage:fullscreen #game,body.expanded #stage #game{
+ width:min(100%,calc((100dvh - 42px)*var(--ratio)));height:auto;
+ aspect-ratio:var(--ratio);max-height:100%;object-fit:contain
+}
+#stage:fullscreen #exit-full,body.expanded #exit-full{display:block}
+body.expanded{overflow:hidden}
+@media(pointer:coarse) and (orientation:landscape){
+ body[data-game="0"]:not(.windowed) #stage{padding-top:38px}
+ body[data-game="0"]:not(.windowed) #exit-full{display:block;top:2px}
+ body.windowed[data-game="0"]{overflow:auto;overscroll-behavior:auto}
+ body.windowed #stage:not(:fullscreen){position:relative;inset:auto;aspect-ratio:16/9}
+ body.windowed header,body.windowed footer,body.windowed .bar{display:flex}
+ body.windowed section{display:grid}
+ body.windowed #full{display:inline-block}
+ body.windowed[data-game="0"] #sky{display:block}
+}
 `;
  document.head.append(style);
+ // Fullscreen the container so the exit control stays outside the Unity canvas.
+ const stage=q('#stage'), canvas=q('#game'), enter=q('#full');
+ const exit=document.createElement('button');
+ exit.id='exit-full';
+ exit.type='button';
+ exit.textContent='Exit Full Screen';
+ stage.append(exit);
+ const landscape=matchMedia('(pointer:coarse) and (orientation:landscape)');
+ function restore(){
+   document.body.classList.remove('expanded');
+   if(i===0 && landscape.matches) document.body.classList.add('windowed');
+   canvas.focus({preventScroll:true});
+ }
+ function expand(){
+   if(i===0 && landscape.matches){
+     document.body.classList.remove('windowed');
+   }else document.body.classList.add('expanded');
+   canvas.focus({preventScroll:true});
+ }
+ enter.addEventListener('click',event=>{
+   event.stopImmediatePropagation();
+   if(document.fullscreenEnabled && stage.requestFullscreen)stage.requestFullscreen().catch(expand);
+   else expand();
+ },true);
+ exit.onclick=()=>{
+   if(document.fullscreenElement)document.exitFullscreen().catch(console.warn);
+   else restore();
+ };
+ document.addEventListener('fullscreenchange',()=>{
+   if(document.fullscreenElement===stage) canvas.focus({preventScroll:true});
+   else restore();
+ });
+ document.addEventListener('keydown',event=>{
+   if(event.key==='Escape' && !document.fullscreenElement && exit.offsetWidth)restore();
+ },true);
+ if(i===0 && !document.fullscreenEnabled){
+   const ready=new MutationObserver(()=>{
+     if(q('#loading').hidden){enter.hidden=false;enter.disabled=false;ready.disconnect()}
+   });
+   ready.observe(q('#loading'),{attributes:true,attributeFilter:['hidden']});
+ }
+
  const layer=document.createElement('div');
  layer.id='sky';
  layer.setAttribute('aria-hidden','true');
