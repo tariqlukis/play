@@ -8,7 +8,9 @@
 <meta property="og:image" content="https://tariqlukis.github.io/command-core/cover.jpg">
 <link rel="canonical" href="https://tariqlukis.github.io/play/">
 <link rel="stylesheet" href="style.css?v=6">
-<link rel="icon" href="tl.svg"></head>
+<link rel="icon" href="tl.svg">
+<script defer src="/play/code-rain.js?v=1"></script>
+</head>
 <body>
 <header><a href="./" class="brand"><b>TL</b> Tariq Lukis</a><a href="https://github.com/tariqlukis">GitHub ↗</a></header>
 <main>
@@ -16,7 +18,7 @@
 <h1 aria-label="GAMES"><span class="typed"><span>G</span><span>A</span><span>M</span><span>E</span><span>S</span></span></h1>
 <div class="rain" aria-hidden="true"></div>
 <span class="stack">Unity &nbsp; / &nbsp; C#</span>
-<button class="fx" type="button" aria-label="Pause header animation" title="Pause header animation">Ⅱ</button></div>
+<button class="fx" type="button" aria-label="Pause code animation" title="Pause code animation">Ⅱ</button></div>
 <div class="games">
 <article data-release="3">
 <div class="feature">
@@ -70,13 +72,6 @@ for(let i=0;i<40;i++){
  line.dataset.symbol=symbols[Math.floor(Math.random()*symbols.length)];
  rain.append(line);
 }
-const fx=document.querySelector('.fx');
-fx.onclick=()=>{
- const stopped=fx.parentElement.classList.toggle('still');
- fx.title=stopped?'Play header animation':'Pause header animation';
- fx.setAttribute('aria-label',fx.title);
- fx.textContent=stopped?'▶':'Ⅱ';
-};
 const games=document.querySelector('.games');
 const cards=[...games.children].sort((a,b)=>Number(b.dataset.release)-Number(a.dataset.release));
 cards.forEach((card,index)=>{
