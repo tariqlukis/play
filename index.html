@@ -95,8 +95,6 @@ header{grid-template-columns:1fr auto;padding:16px 0}nav{grid-column:1/-1;grid-r
 #mix .reels figure{margin:0;min-width:0}
 #mix .reels video{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 58%;border-radius:12px;background:#101013}
 #mix .reels video:fullscreen{object-fit:contain;object-position:center}
-#mix .reels figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;font-size:18px}
-#mix .reels time{font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent)}
 #mix .watch h3{margin-bottom:12px}
 @media(max-width:1024px){#mix .reels{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;margin:auto;width:100%}}
 @media(max-width:600px){#mix .reels{grid-template-columns:1fr;gap:28px;max-width:360px}}
@@ -165,19 +163,15 @@ header{grid-template-columns:1fr auto;padding:16px 0}nav{grid-column:1/-1;grid-r
 <div class="reels">
 <figure>
 <video controls playsinline preload="none" aria-label="FREEMIX Premium Features" poster="gallery/premium-features.jpg" src="gallery/premium-features.mp4"></video>
-<figcaption>Premium Features <time datetime="PT29.5S">0:30</time></figcaption>
 </figure>
 <figure>
 <video controls playsinline preload="none" aria-label="Meet FREEMIX" poster="gallery/meet-freemix.jpg" src="gallery/meet-freemix.mp4"></video>
-<figcaption>Meet FreeMix <time datetime="PT20.5S">0:21</time></figcaption>
 </figure>
 <figure>
 <video controls playsinline preload="none" aria-label="FREEMIX Free to Play" poster="gallery/free-to-play.jpg" src="gallery/free-to-play.mp4"></video>
-<figcaption>Free to Play <time datetime="PT31.5S">0:32</time></figcaption>
 </figure>
 <figure>
 <video controls playsinline preload="none" aria-label="FREEMIX The Skill Tree" poster="gallery/the-skill-tree.jpg" src="gallery/the-skill-tree.mp4"></video>
-<figcaption>The Skill Tree <time datetime="PT22S">0:22</time></figcaption>
 </figure>
 </div>
 </section>
