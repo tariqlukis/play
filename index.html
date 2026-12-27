@@ -93,7 +93,8 @@ header{grid-template-columns:1fr auto;padding:16px 0}nav{grid-column:1/-1;grid-r
 #mix section.watch{grid-template-columns:1fr}
 #mix .reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 #mix .reels figure{margin:0;min-width:0}
-#mix .reels video{width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:12px;background:#101013}
+#mix .reels video{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 58%;border-radius:12px;background:#101013}
+#mix .reels video:fullscreen{object-fit:contain;object-position:center}
 #mix .reels figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;font-size:18px}
 #mix .reels time{font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent)}
 #mix .watch h3{margin-bottom:12px}
@@ -157,7 +158,7 @@ header{grid-template-columns:1fr auto;padding:16px 0}nav{grid-column:1/-1;grid-r
 <h2>ALL PLAY. NO PAY.</h2>
 <p>Build a beat, record your vocals and design the cover in one FREE browser studio. Start on your phone or computer without an account.</p>
 <a class="open" href="https://getfreemix.app/" target="_blank" rel="noopener">Launch FREEMIX <span aria-hidden="true">↗</span></a><div class="fm-address">getfreemix.app</div></div>
-<figure class="gallery"><img hidden src="gallery/home.jpg" loading="lazy" alt="FREEMIX home page"><img src="gallery/studio.jpg" loading="lazy" alt="FREEMIX Studio timeline with drum and electric piano waveforms"><img hidden src="gallery/lab.jpg" loading="lazy" alt="FREEMIX beat sequencer"><img hidden src="gallery/decks.jpg" loading="lazy" alt="FREEMIX DJ decks and mix controls"><img hidden src="gallery/player.jpg" loading="lazy" alt="FREEMIX music player and library"><img hidden src="gallery/art-lab.jpg" loading="lazy" alt="FREEMIX drawing and photo tools"><div class="picker" role="group" aria-label="Preview FREEMIX workspaces"><button type="button" aria-pressed="false">Home</button><button type="button" aria-pressed="true">Studio</button><button type="button" aria-pressed="false">Lab</button><button type="button" aria-pressed="false">Decks</button><button type="button" aria-pressed="false">Player</button><button type="button" aria-pressed="false">Art Lab</button></div></figure>
+<figure class="gallery"><img hidden src="gallery/home.jpg" loading="lazy" alt="FREEMIX home page"><img src="gallery/studio.jpg" loading="lazy" alt="FREEMIX Studio timeline with drum and electric piano waveforms"><img hidden src="gallery/lab.jpg" loading="lazy" alt="FREEMIX beat sequencer"><img hidden src="gallery/dj.jpg" loading="lazy" alt="FREEMIX DJ workspace with two turntables, a mixer and Auto Mix"><img hidden src="gallery/player.jpg" loading="lazy" alt="FREEMIX music player and library"><img hidden src="gallery/art-lab.jpg" loading="lazy" alt="FREEMIX drawing and photo tools"><div class="picker" role="group" aria-label="Preview FREEMIX workspaces"><button type="button" aria-pressed="false">Home</button><button type="button" aria-pressed="true">Studio</button><button type="button" aria-pressed="false">Lab</button><button type="button" aria-pressed="false">DJ</button><button type="button" aria-pressed="false">Player</button><button type="button" aria-pressed="false">Art Lab</button></div></figure>
 </div>
 <section class="watch" aria-labelledby="watch-title">
 <div><h3 id="watch-title">Watch FREEMIX</h3><p>See how to mix a track, cue a DJ set and build a beat. Then hear why I’m keeping those tools free.</p></div>
@@ -185,7 +186,7 @@ header{grid-template-columns:1fr auto;padding:16px 0}nav{grid-column:1/-1;grid-r
 <p>FREEMIX started as a place to record my own songs. Now it’s a place to explore what else I can create, and I’m happy to share it with you.</p></div></section>
 <section><h3>What FREE Means</h3><div><p>I want the tools to stay FREE as you get better. You should be able to record your first take and come back years later to fine-tune a mix without hitting a paywall. That means FREE basic and advanced tools, no watermarks and no account required to create on your device. Your local projects stay private on your device.</p></div></section>
 <section><h3>What Works Today</h3><div><p>Start a drum pattern in LAB, bring it into STUDIO and record a vocal over it. Already working on a song? Import your stems, line up the takes, automate the volume and export a WAV.</p>
-<p>Use DECKS to practice transitions and record a DJ set. Bring your own tracks into PLAYER to hear them with music-reactive visuals. In ART LAB, combine photos, drawings and layers to make your cover art.</p></div></section>
+<p>Use DJ to cue tracks, practice transitions and record a set. Bring your own tracks into PLAYER to hear them with music-reactive visuals. In ART LAB, combine photos, drawings and layers to make your cover art.</p></div></section>
 <section><h3>Keep Your Projects</h3><div><p>FREEMIX now lives at <a href="https://getfreemix.app/">getfreemix.app</a>. Your browser saves projects on the device and site where you created them. You can reopen the app offline after your first visit.</p>
 <p>If you started on GitHub Pages, open the original site in the same browser and back up each project. On the new site, choose <strong>My Projects → Restore backup</strong> and select your .freemix file. A WAV saves the mix. The backup keeps your tracks editable.</p>
 <div class="fm-links"><a href="https://getfreemix.app/guide">Studio Backup Guide</a><a href="https://tariqlukis.github.io/freemix-studio/#projects">Open Older Projects ↗</a></div></div></section>
