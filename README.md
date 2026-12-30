@@ -2,11 +2,12 @@
 
 [View the portfolio](https://tariqlukis.github.io/play/)
 
+- [Air Raid 2](https://tariqlukis.github.io/play/air-raid-2/) (WebGL beta, keyboard required)
 - [Command Core](https://tariqlukis.github.io/command-core/) · Programming puzzle
 - [Walk Em Down](https://tariqlukis.github.io/walk-em-down/) · 3D brawler
 - [Air Raid](https://tariqlukis.github.io/air-raid/play/) · Arcade football
 
-The portfolio links to the browser builds and previews hosted in each game’s repository.
+Air Raid 2 uses the compiled WebGL player in air-raid-2/. Keep source and Unity caches private. Earlier titles link to their own sites.
 
 ## FREEMIX
 
@@ -32,4 +33,4 @@ I also want to take the artwork further. Imagine drawing a cover in ART LAB, ani
 
 ## Adding a game
 
-Copy a game article in index.html and give it the next data-release number (4 for the next game). Higher numbers appear first. Put the new article first for browsers without JavaScript. The first game gets the wide desktop layout and cards are numbered automatically. Update the page description, social image and links here when publishing.
+Copy a game article in index.html and give it the next data-release number (5 for the next game). Higher numbers appear first. Put the new article first for browsers without JavaScript. The first game gets the wide desktop layout and cards are numbered automatically. Update the page description, social image and links here when publishing.

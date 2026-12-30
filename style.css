@@ -51,10 +51,10 @@ kbd{display:inline-block;border:1px solid #647065;border-radius:5px;padding:3px 
 section+section{border-top:1px solid var(--line);padding-top:44px}
 @media(max-width:760px){.games{grid-template-columns:1fr}.games video{aspect-ratio:auto}.games h2{font-size:clamp(32px,9vw,52px)}.games p{font-size:16px}}
 @media(min-width:761px){
- .games article:first-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
- .games article:first-child .feature{align-self:center}
- .games article:first-child .info{padding-left:0}
- .games article:first-child h2{font-size:clamp(32px,4.1vw,54px)}
+ .games article:is(:first-child,:last-child:nth-child(even)){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ .games article:is(:first-child,:last-child:nth-child(even)) .feature{align-self:center}
+ .games article:is(:first-child,:last-child:nth-child(even)) .info{padding-left:0}
+ .games article:is(:first-child,:last-child:nth-child(even)) h2{font-size:clamp(32px,4.1vw,54px)}
 }
 
 .games{margin-bottom:clamp(32px,5vw,64px)}
@@ -89,5 +89,5 @@ section+section{border-top:1px solid var(--line);padding-top:44px}
 .rain i::after{content:attr(data-symbol);position:absolute;bottom:0;left:0;color:#c2ffc2;text-shadow:0 0 7px #36ff37;background:#000}
 .intro h1,.games h2{font-family:Display,"DM Sans",sans-serif;letter-spacing:-.035em}
 .games h2{font-size:clamp(29px,3.85vw,48px)}
-.games article:first-child h2{font-size:clamp(26px,3.35vw,43px)}
-@media(max-width:760px){.games h2,.games article:first-child h2{font-size:clamp(22px,6.6vw,42px)}}
+.games article:is(:first-child,:last-child:nth-child(even)) h2{font-size:clamp(26px,3.35vw,43px)}
+@media(max-width:760px){.games h2,.games article:is(:first-child,:last-child:nth-child(even)) h2{font-size:clamp(22px,6.6vw,42px)}}

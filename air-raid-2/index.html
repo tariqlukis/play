@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Air Raid 2 • Tariq Lukis</title>
+<meta name="description" content="Play Air Raid 2, an arcade football game by Tariq Lukis. Five modes including Backyard Chaos. Desktop keyboard required.">
+<meta property="og:image" content="https://tariqlukis.github.io/play/air-raid-2/stadium.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060d1b;color:white;font:16px Arial,sans-serif;min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#193862,#060d1b 78%)}
+main{width:min(96vw,1440px,calc((100vh - 134px)*16/9));min-width:min(96vw,680px);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0}
+a,button,small,kbd{font:800 13px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:white;text-decoration:none}
+button{border:1px solid #6681a8;background:#102546;padding:7px 12px;cursor:pointer}button:hover,a:hover,button:focus-visible{color:#ff873f}
+section{width:100%;aspect-ratio:16/9;position:relative;box-shadow:0 24px 65px #0008;background:#06132b}
+canvas{width:100%;height:100%;display:block;outline:none}
+#load{position:absolute;inset:0;background:linear-gradient(#03112bba,#03112bf5),url(stadium.png) center/cover;display:grid;place-content:center;text-align:center;gap:15px;padding:10px}
+#load[hidden]{display:none}h1{margin:0;font:italic 1000 clamp(32px,7vw,108px)/1 Impact,Arial,sans-serif;letter-spacing:-.055em;transform:skew(-5deg)}em{color:#ff7328}
+progress{width:100%;height:9px;accent-color:#ff7328}footer{justify-content:center;color:#c1d4ea;font-size:14px;gap:12px 22px}kbd{color:#ff9857}#msg{letter-spacing:.1em}
+@media(max-width:700px){footer{font-size:13px}header{padding:10px 0}}
+</style></head>
+<body><main>
+<header><a href="../#games">&#8592; All games</a><button id="full" disabled>Full screen &#x2922;</button></header>
+<section>
+<canvas id="game" width="1280" height="720" tabindex="0" aria-label="Air Raid 2 football game"></canvas>
+<div id="load"><h1>AIR RAID <em>2</em></h1><progress max="1" value="0"></progress><small id="msg" role="status">Loading stadium</small></div>
+</section>
+<footer><span><kbd>Arrows + Enter</kbd> Menus</span><span><kbd>Space</kbd> Snap / hold to throw</span><span><kbd>&larr; &rarr;</kbd> Receiver</span><span><kbd>&uarr; &darr;</kbd> Play</span><span><kbd>B</kbd> Scramble</span><span><kbd>C</kbd> Throw away</span><span><kbd>Esc</kbd> Pause</span></footer>
+</main><script>
+const canvas=document.querySelector('canvas'),full=document.querySelector('#full'),overlay=document.querySelector('#load'),msg=document.querySelector('#msg'),bar=document.querySelector('progress');
+const fail=err=>{console.error(err);overlay.hidden=false;bar.hidden=true;msg.textContent="Could not load. Try refreshing in a desktop browser with WebGL 2 enabled."};
+const loader=document.createElement('script');
+loader.src='Build/WebPlayer.loader.js';
+loader.onerror=fail;
+loader.onload=()=>createUnityInstance(canvas,{
+dataUrl:'Build/WebPlayer.data.unityweb',frameworkUrl:'Build/WebPlayer.framework.js.unityweb',codeUrl:'Build/WebPlayer.wasm.unityweb',
+streamingAssetsUrl:'StreamingAssets',companyName:'Tariq Lukis',productName:'Air Raid 2',productVersion:'0.1.0',
+devicePixelRatio:1
+},p=>{bar.value=p;msg.textContent=p>=.9?'Starting game':'Loading stadium '+Math.round(100*p)+'%'}).then(game=>{
+overlay.hidden=true;canvas.focus();full.disabled=false;full.onclick=()=>{canvas.focus();game.SetFullscreen(1)};
+}).catch(fail);
+document.body.append(loader);
+</script></body></html>
