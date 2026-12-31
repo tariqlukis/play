@@ -114,8 +114,12 @@ header{grid-template-columns:1fr auto;padding:16px 0}nav{grid-column:1/-1;grid-r
 <div class="games">
 <article data-release="4">
 <div class="feature">
-<video loop muted playsinline preload="metadata" poster="air-raid-2/gameplay.jpg" src="air-raid-2/preview.mp4?v=4plays" aria-label="Air Raid 2 gameplay: a leaping catch, Backyard Chaos and two touchdowns"></video>
+<video loop muted playsinline preload="metadata" poster="air-raid-2/gameplay.jpg" src="air-raid-2/preview.mp4?v=undefeated1" aria-label="Air Raid 2 gameplay with Backyard Chaos, Undefeated profiles, custom jerseys and Times Tables"></video>
 <button class="motion" aria-label="Play Air Raid 2 preview">&#9654;</button>
+<button class="motion preview-sound" style="right:53px" aria-label="Unmute Air Raid 2 preview" title="Unmute Air Raid 2 preview">
+<svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:middle" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+<path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path class="sound-state" d="m16 10 5 5m0-5-5 5"/>
+</svg></button>
 </div>
 <div class="info">
 <div><small>Arcade Football &middot; Beta</small>
@@ -232,6 +236,19 @@ cards.forEach((card,index)=>{
 
 document.querySelectorAll('.feature').forEach(box=>{
  const v=box.querySelector('video'), b=box.querySelector('button');
+ const sound=box.querySelector('.preview-sound');
+ if(sound){
+  sound.onclick=()=>{
+   v.muted=!v.muted;
+   if(!v.muted && v.paused)v.play().catch(update);
+  };
+  v.addEventListener('volumechange',()=>{
+   sound.title=(v.muted?'Unmute':'Mute')+' Air Raid 2 preview';
+   sound.setAttribute('aria-label',sound.title);
+   sound.querySelector('.sound-state').setAttribute('d',v.muted?'m16 10 5 5m0-5-5 5':'M16 9q3 3 0 6M19 6q6 6 0 12');
+  });
+  v.addEventListener('pause',()=>{v.muted=true});
+ }
  function update(){
   b.textContent=v.paused?'▶':'Ⅱ';
   b.setAttribute('aria-label',(v.paused?'Play ':'Pause ')+v.getAttribute('aria-label'));
