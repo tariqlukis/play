@@ -33,10 +33,10 @@ window.requestAnimationFrame=run=>nextFrame(function wait(now){if(now!==shown &&
 const canvas=document.querySelector('canvas'),full=document.querySelector('#full'),overlay=document.querySelector('#load'),msg=document.querySelector('#msg'),bar=document.querySelector('progress');
 const fail=err=>{console.error(err);overlay.hidden=false;bar.hidden=true;msg.textContent="Could not load. Try refreshing in a desktop browser with WebGL 2 enabled."};
 const loader=document.createElement('script');
-loader.src='Build/WebPlayer.loader.js?v=e8e2a21';
+loader.src='Build/WebPlayer.loader.js?v=3d4bada';
 loader.onerror=fail;
 loader.onload=()=>createUnityInstance(canvas,{
-dataUrl:'Build/WebPlayer.data.unityweb?v=e8e2a21',frameworkUrl:'Build/WebPlayer.framework.js.unityweb?v=e8e2a21',codeUrl:'Build/WebPlayer.wasm.unityweb?v=e8e2a21',
+dataUrl:'Build/WebPlayer.data.unityweb?v=3d4bada',frameworkUrl:'Build/WebPlayer.framework.js.unityweb?v=3d4bada',codeUrl:'Build/WebPlayer.wasm.unityweb?v=3d4bada',
 streamingAssetsUrl:'StreamingAssets',companyName:'Tariq Lukis',productName:'Air Raid 2',productVersion:'0.1.0',
 devicePixelRatio:1
 },p=>{bar.value=p;msg.textContent=p>=.9?'Starting game':'Loading stadium '+Math.round(100*p)+'%'}).then(game=>{
